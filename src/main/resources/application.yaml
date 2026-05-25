@@ -1,40 +1,38 @@
 server:
-  port: 8082
+  port: ${SERVER_PORT:8082}
+
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/tnx_ailytics_database
-    username: tnx_user
-    password: tnx_password
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tnx_ailytics_database}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   jpa:
     show-sql: true
     hibernate:
       dialect: org.hibernate.dialect.PostgreSQL81Dialect
       ddl-auto: update
-    open-in-view: 'false'
+    open-in-view: false
   flyway:
-    url: jdbc:postgresql://localhost:5432/tnx_ailytics_database
-    user: tnx_user
-    password: tnx_password
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tnx_ailytics_database}
+    user: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     schemas: public
     locations: classpath:db/migration
     baseline-on-migrate: true
     enabled: true
-    
+
 springdoc:
   swagger-ui:
     operations-sorter: method
     tags-sorter: alpha
-    
+
 app:
   swagger-urls:
-    - "http://localhost:8082"
-#ai:
-#  api:
-#     key: 88398e34c51a40689ad191d11d14bdeb
+    - ${APP_BASE_URL:http://localhost:8082}
 
 azure:
   openai:
     api:
-      key: 88398e34c51a40689ad191d11d14bdeb
-    endpoint: https://openai-ai-hck-eus-dev-690d1d.openai.azure.com/
-
+      key: ${AZURE_OPENAI_API_KEY}
+    endpoint: ${AZURE_OPENAI_ENDPOINT}
+``
